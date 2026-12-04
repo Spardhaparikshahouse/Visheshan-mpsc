@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPSC विशेषण — PYQ ऑनलाइन टेस्ट</title>
+<style>
+:root{--bg:#101522;--card:#1b2030;--ink:#f5f6fb;--muted:#b9c2d4;--gold:#f0c85a;--green:#12a878;--line:#343c50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;line-height:1.6}
+header{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#171c2b,#242a3d);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,5vw,32px);margin:0 0 6px}header p{margin:0;color:var(--muted)}
+main{max-width:850px;margin:18px auto;padding:0 12px}.info{background:#202b36;border:1px solid #226b60;border-radius:12px;padding:12px 15px;margin-bottom:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;color:var(--gold);font-size:14px;font-weight:700;margin-bottom:8px}
+.question{font-size:19px;font-weight:700;margin:6px 0 14px}
+.option{display:flex;gap:10px;align-items:flex-start;background:#111622;border:1px solid #343b4c;border-radius:11px;padding:11px 13px;margin:8px 0;cursor:pointer}
+.option input{margin-top:7px;accent-color:#12a878}.option:has(input:checked){border-color:#12a878;background:#1c3035}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+button{border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:#171717}.secondary{background:#30384a;color:white}
+#result{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}
+.sol{border-top:1px dashed #495368;padding-top:12px;margin-top:12px}.correct{color:#61e0b0;font-weight:800}.wrong{color:#ff9d9d;font-weight:800}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+</style></head>
+<body>
+<header><h1>📘 MPSC विशेषण — PYQ ऑनलाइन टेस्ट</h1><p>10 प्रश्न • प्रत्येक योग्य उत्तर +1 • चुकीचे उत्तर −0.25</p></header>
+<main><div class="info">सूचना: प्रत्येक प्रश्नासाठी एक पर्याय निवडा. सर्व प्रश्न सोडवल्यानंतर <b>टेस्ट सबमिट</b> करा. गुण, योग्य उत्तरे व स्पष्टीकरण दिसेल.</div>
+<form id="quiz"></form>
+<div class="actions"><button class="primary" type="button" onclick="submitQuiz()">टेस्ट सबमिट करा</button><button class="secondary" type="button" onclick="resetQuiz()">पुन्हा सोडवा</button></div>
+<section id="result"></section></main><footer>Spardha Pariksha House • अभ्यासासाठी तयार केलेली सराव टेस्ट</footer>
+<script>
+const questions=[
+{year:"Forest Service Pre 2019",q:"‘विनय’ या शब्दापासून तयार झालेले विशेषण ओळखा.",o:["विनया","विनयशील","विनम्रता","विनता"],a:1,e:"दिलेल्या प्रश्नातील अचूक उत्तर ‘विनयशील’ (पर्याय B) आहे."},
+{year:"PYQ — स्क्रीनशॉटमध्ये वर्ष नमूद नाही",q:"नाचणारा, वाकलेला व जळता हे शब्द वाक्यात विशेषण म्हणून वापरल्यास ते कोणत्या प्रकारचे विशेषण होतील?",o:["क्रियाविशेषण","धातुसाधित विशेषण","क्रियाविशेषण अव्यय","वरीलपैकी कोणतेही नाही"],a:1,e:"स्रोत स्क्रीनशॉटमध्ये योग्य उत्तर: धातुसाधित विशेषण."},
+{year:"Combine Group B Mains 2020",q:"‘रामा फार उतावळा आहे’ या वाक्यातील ‘उतावळा’ या विशेषणाचे विशेषण ओळखा.",o:["रामा","आहे","फार","उतावळा"],a:2,e:"‘फार’ हा शब्द ‘उतावळा’ या विशेषणाची तीव्रता दर्शवतो."},
+{year:"PYQ — स्क्रीनशॉटमध्ये वर्ष नमूद नाही",q:"‘स्पर्धेत गुणानुक्रमे पहिला, दुसरा, तिसरा असे स्पर्धक निवडले जातील.’ अधोरेखित शब्दांचा विशेषण प्रकार ओळखा.",o:["क्रमवाचक विशेषण","आवृत्तीवाचक विशेषण","पृथकत्ववाचक विशेषण","गुण विशेषण"],a:0,e:"पहिला, दुसरा, तिसरा हे क्रम दर्शवतात; म्हणून क्रमवाचक विशेषण."},
+{year:"Group C Mains 2021",q:"‘हसरे फूल’ या उदाहरणातील ‘हसरे’ हे ........ विशेषण आहे.",o:["धातुसाधित","नामसाधित","विधिविशेषण","यापैकी नाही"],a:0,e:"स्रोत स्क्रीनशॉटमध्ये योग्य उत्तर: धातुसाधित."},
+{year:"Combine Group B Mains 2021",q:"‘आम्हां मुलांना कोण विचारतो?’ विशेषणाचा प्रकार ओळखा.",o:["प्रश्नार्थक विशेषण","अनिश्चित विशेषण","सार्वनामिक विशेषण","नामसाधित विशेषण"],a:2,e:"स्रोत स्क्रीनशॉटमध्ये योग्य उत्तर: सार्वनामिक विशेषण."},
+{year:"Group C Mains 2022",q:"पृथकत्ववाचक संख्या विशेषणाचे उदाहरण ओळखा.",o:["सहस्र किरण","साठावे वर्ष","दुहेरी रंग","दहा-दहांचा गट"],a:3,e:"‘दहा-दहांचा गट’ हे पृथकत्ववाचक संख्या विशेषणाचे उदाहरण दिले आहे."},
+{year:"PYQ — स्क्रीनशॉटमध्ये वर्ष नमूद नाही",q:"विशेष्याची माहिती देणारा व विशेष्याचे गुण सांगणारा विकारी शब्द म्हणजे काय?",o:["विशेषनाम","सामान्यनाम","विशेषण","धातू"],a:2,e:"विशेष्याबद्दल विशेष माहिती व गुण सांगणारा शब्द म्हणजे विशेषण."},
+{year:"Combine Group B Mains 2023",q:"पुढीलपैकी अनिश्चित संख्यावाचक विशेषण ओळखा.",o:["पाच","चारी","तिसरा","थोडा"],a:3,e:"‘थोडा’ ही अनिश्चित संख्या दर्शवणारी संज्ञा आहे; स्क्रीनशॉटमध्ये योग्य उत्तर D."},
+{year:"PYQ — स्क्रीनशॉटमध्ये वर्ष नमूद नाही",q:"‘चपळ घोड्याने शर्यत जिंकली.’ या वाक्यातील विशेषण ओळखा.",o:["चपळ घोड्याने","शर्यत जिंकली","चपळ","जिंकली"],a:2,e:"‘चपळ’ हा घोड्याचा गुण दर्शवणारा विशेषण शब्द आहे."}
+];
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{let card=document.createElement('article');card.className='q';card.innerHTML=`<div class="meta"><span>प्रश्न ${i+1} / ${questions.length}</span><span>${q.year}</span></div><div class="question">${q.q}</div>`+q.o.map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span><b>(${String.fromCharCode(65+j)})</b> ${v}</span></label>`).join('');quiz.appendChild(card)});
+function submitQuiz(){let right=0,wrong=0,un=0;questions.forEach((q,i)=>{let s=document.querySelector(`input[name=q${i}]:checked`);if(!s)un++;else if(+s.value===q.a)right++;else wrong++});let score=right-wrong*.25;let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>तुमचा निकाल</h2><p><b>एकूण गुण:</b> ${score.toFixed(2)} / ${questions.length}</p><p>✅ योग्य: ${right}　❌ चुकीचे: ${wrong}　⭕ न सोडवलेले: ${un}</p><h3>उत्तरतालिका व स्पष्टीकरण</h3>`+questions.map((q,i)=>{let s=document.querySelector(`input[name=q${i}]:checked`),ok=s&&+s.value===q.a;return `<div class="sol"><b>प्र. ${i+1}</b> ${q.q}<p class="${ok?'correct':'wrong'}">${ok?'तुमचे उत्तर योग्य.':'योग्य उत्तर: '}(${String.fromCharCode(65+q.a)}) ${q.o[q.a]}</p><p>${q.e}</p></div>`}).join('');r.scrollIntoView({behavior:'smooth'})}
+function resetQuiz(){quiz.reset();let r=document.getElementById('result');r.style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
