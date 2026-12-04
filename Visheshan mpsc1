@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>स्पर्धा परीक्षा हाऊस | विशेषण PYQ ऑनलाइन टेस्ट</title>
+<style>
+:root{--bg:#0b1020;--card:#171d30;--text:#f3f5fb;--muted:#aeb8cc;--accent:#f4bd38;--green:#10b981;--line:#303951}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+header{background:#121827;padding:18px 14px;text-align:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header h1{font-size:21px;margin:0;color:#4bb7ff}header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.wrap{max-width:780px;margin:auto;padding:14px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.pill{background:#20283e;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700}
+.q{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0}.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--accent);margin-bottom:12px}.q h3{font-size:18px;line-height:1.65;margin:8px 0}.en{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:12px}
+.opt{display:block;background:#0f1422;border:1px solid #303951;border-radius:11px;padding:12px;margin:9px 0;cursor:pointer;line-height:1.55}.opt input{margin-right:9px;accent-color:var(--green)}.opt:has(input:checked){border-color:#10b981;background:#14302f}
+button{border:0;border-radius:12px;padding:13px 17px;font-size:16px;font-weight:800;cursor:pointer;background:var(--accent);color:#151515;margin:8px 5px 8px 0}.secondary{background:#29334b;color:white;border:1px solid var(--line)}
+#result{display:none;background:#12302d;border:1px solid #167b67;border-radius:16px;padding:18px;margin:15px 0}.review{padding:12px;border-top:1px dashed #49615f;margin-top:12px}.correct{color:#7cf0c5}.wrong{color:#ff9c9c}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+</style></head>
+<body>
+<header><h1>📚 स्पर्धा परीक्षा हाऊस</h1><p>मराठी व्याकरण – विशेषण | MPSC मागील प्रश्नांवर आधारित सराव</p></header>
+<div class="wrap">
+<div class="stats"><span class="pill">📝 प्रश्न: 10</span><span class="pill">✅ योग्य: +1</span><span class="pill">❌ चुकीचे: −0.25</span><span class="pill" id="progress">उत्तर दिले: 0/10</span></div>
+<div id="quiz"></div>
+<button onclick="submitQuiz()">📊 टेस्ट सबमिट करा</button><button class="secondary" onclick="resetQuiz()">पुन्हा सोडवा</button>
+<div id="result"></div>
+<footer>स्पर्धा परीक्षा हाऊस • स्वतःचा सराव करा आणि गुण तपासा</footer>
+</div>
+<script>
+const questions=[
+{n:39,exam:"ASO Mains 2015",q:"खालील वाक्यात अधोरेखित शब्द कोणत्या विशेषणासारख्या उपयोगात आणला आहे? ‘त्याचा मित्र पुस्तक-विक्रेता आहे.’",en:"In the sentence, identify the adjective-like use of the word.",opts:["धातुसाधित","अव्ययसाधित","नामसाधित","सार्वनामिक"],a:2},
+{n:37,exam:"PSI Mains 2013",q:"‘पृथकत्ववाचक संख्याविशेषणाचे उदाहरण कोणते ?’",en:"Which is an example of a distributive numeral adjective?",opts:["छप्पन मोती","पाचवी खेप","थोडी विश्रांती","एकेक मुलगा"],a:3},
+{n:36,exam:"PSI Mains 2013",q:"खालील अधोरेखित विशेषणाचा प्रकार ओळखा. ‘वरचा’ मजला रिकामा",en:"Identify the type of the adjective: ‘वरचा’ मजला रिकामा.",opts:["गुणविशेषण","नामसाधित विशेषण","अधिकारी विशेषण","अनयसाधित विशेषण"],a:0},
+{n:35,exam:"ASO Mains 2014",q:"‘काल मी मावळणारा सूर्य पाहिला.’ या वाक्यात ‘मावळणारा’ या विशेषणाचा प्रकार कोणता?",en:"What is the type of adjective ‘मावळणारा’?",opts:["सिद्ध विशेषण","क्रमवाचक विशेषण","गुण विशेषण","साधित विशेषण"],a:3},
+{n:null,exam:"विशेषण – PYQ स्क्रीनशॉट",q:"‘अव्ययसाधित विशेषण’ असलेले विधान पर्यायी उत्तरात कोणते आहे?",en:"Which sentence contains an adverb-derived adjective?",opts:["बोलक्या बाहुल्यांचा खेळ सर्वांना आवडतो.","आज तुम्ही कोणत्या गावाला जाणार?","बनारसी बोरे रसाळ असतात.","ते गव्हाचे पोते पुढच्या माळीत ठेव."],a:3},
+{n:33,exam:"ASO Mains 2015",q:"खाली दिलेल्या वाक्यांतून विशेषण असणारे वाक्य निवडा.",en:"Choose the sentence containing an adjective.",opts:["दशरथाने कैकेयीला दोन वर दिले.","तू त्या राजपुत्राला वर.","पक्षी झाडावर बसतो.","वरपिता मुलाच्या लग्नात उपस्थित नव्हता."],a:3},
+{n:null,exam:"सार्वनामिक विशेषण – स्क्रीनशॉट",q:"खाली दिलेल्या वाक्यात ‘सार्वनामिक विशेषण’ असलेल्या वाक्याचा योग्य पर्याय लिहा.",en:"Choose the sentence containing a pronominal adjective.",opts:["प्रभाला आता साठावे वर्ष लागले.","रूला आठवीचा वर्ग शिकविण्यासाठी आला.","आक्काला चौदा भाषा येतात.","तिच्या सर्व साड्या म्हणजे भरजरी शालू आहेत."],a:3},
+{n:29,exam:"Rajyaseva Mains 2016",q:"‘हिरवे हिरवे गार गालिचे’ या ओळीतील विशेषणाचा प्रकार कोणता?",en:"What type of adjective is used in the line?",opts:["क्रमवाचक विशेषण","आवृत्तिवाचक विशेषण","गुणवाचक विशेषण","गणनावाचक विशेषण"],a:2},
+{n:25,exam:"STI Mains 2017",q:"_____ हे विशेषण विकारी नाही.",en:"_____ is an adjective that is NOT variable (inflecting).",opts:["पांढरा","कडू","तांबडा","मोठा"],a:1},
+{n:24,exam:"PSI Mains 2017",q:"‘रस्त्याच्या बाजूने काही माणसे चालली आहेत’ या वाक्यात आलेल्या विशेषणाच्या बाबतीत कोणते विधान बरोबर आहे?",en:"Which statement is correct about the adjective in this sentence?",opts:["हे गणनावाचक संख्याविशेषण आहे.","हे क्रमवाचक संख्याविशेषण आहे.","हे आवृत्तिवाचक संख्याविशेषण आहे.","हे अनिश्चित संख्याविशेषण आहे."],a:3}
+];
+const quiz=document.getElementById('quiz');
+questions.forEach((x,i)=>{let d=document.createElement('section');d.className='q';d.innerHTML=`<div class="meta"><b>प्रश्न ${i+1}${x.n?' • स्क्रीनशॉट प्रश्न #'+x.n:''}</b><span>${x.exam}</span></div><h3>${x.q}</h3><div class="en">${x.en}</div>`+x.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><b>(${String.fromCharCode(65+j)})</b> ${o}</label>`).join('');quiz.appendChild(d)});
+quiz.addEventListener('change',()=>{let n=questions.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById('progress').textContent=`उत्तर दिले: ${n}/9`});
+function submitQuiz(){let score=0,correct=0,answered=0,review='';questions.forEach((x,i)=>{let el=document.querySelector(`input[name=q${i}]:checked`),v=el?+el.value:-1;if(v>=0)answered++;if(v===x.a){score++;correct++}else if(v>=0)score-=.25;review+=`<div class="review"><b>प्रश्न ${i+1} — <span class="${v===x.a?'correct':'wrong'}">योग्य उत्तर: (${String.fromCharCode(65+x.a)}) ${x.opts[x.a]}</span></b><p>${v===x.a?'✔ बरोबर उत्तर':'✘ तुमचे उत्तर: '+(v<0?'उत्तर दिले नाही':String.fromCharCode(65+v)+') '+x.opts[v])}</p></div>`});let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>🎯 तुमचा निकाल</h2><h3>गुण: ${score.toFixed(2)} / 10</h3><p>बरोबर: ${correct} • उत्तर दिले: ${answered} • चुकीचे/अनुत्तरित: ${10-correct}</p><hr>${review}`;r.scrollIntoView({behavior:'smooth'})}
+function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(e=>e.checked=false);document.getElementById('result').style.display='none';document.getElementById('progress').textContent='उत्तर दिले: 0/10';window.scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
