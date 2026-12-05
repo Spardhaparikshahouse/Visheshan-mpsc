@@ -1,7 +1,4 @@
-<!DOCTYPE html>
-<html lang="mr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+"UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>स्पर्धा परीक्षा हाऊस | विशेषण PYQ ऑनलाइन टेस्ट</title>
 <style>
 :root{--bg:#0b1020;--card:#171d30;--text:#f3f5fb;--muted:#aeb8cc;--accent:#f4bd38;--green:#10b981;--line:#303951}
@@ -40,6 +37,4 @@ const questions=[
 const quiz=document.getElementById('quiz');
 questions.forEach((x,i)=>{let d=document.createElement('section');d.className='q';d.innerHTML=`<div class="meta"><b>प्रश्न ${i+1}${x.n?' • स्क्रीनशॉट प्रश्न #'+x.n:''}</b><span>${x.exam}</span></div><h3>${x.q}</h3><div class="en">${x.en}</div>`+x.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><b>(${String.fromCharCode(65+j)})</b> ${o}</label>`).join('');quiz.appendChild(d)});
 quiz.addEventListener('change',()=>{let n=questions.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById('progress').textContent=`उत्तर दिले: ${n}/9`});
-function submitQuiz(){let score=0,correct=0,answered=0,review='';questions.forEach((x,i)=>{let el=document.querySelector(`input[name=q${i}]:checked`),v=el?+el.value:-1;if(v>=0)answered++;if(v===x.a){score++;correct++}else if(v>=0)score-=.25;review+=`<div class="review"><b>प्रश्न ${i+1} — <span class="${v===x.a?'correct':'wrong'}">योग्य उत्तर: (${String.fromCharCode(65+x.a)}) ${x.opts[x.a]}</span></b><p>${v===x.a?'✔ बरोबर उत्तर':'✘ तुमचे उत्तर: '+(v<0?'उत्तर दिले नाही':String.fromCharCode(65+v)+') '+x.opts[v])}</p></div>`});let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>🎯 तुमचा निकाल</h2><h3>गुण: ${score.toFixed(2)} / 10</h3><p>बरोबर: ${correct} • उत्तर दिले: ${answered} • चुकीचे/अनुत्तरित: ${10-correct}</p><hr>${review}`;r.scrollIntoView({behavior:'smooth'})}
-function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(e=>e.checked=false);document.getElementById('result').style.display='none';document.getElementById('progress').textContent='उत्तर दिले: 0/10';window.scrollTo({top:0,behavior:'smooth'})}
-</script></body></html>
+function submitQuiz(){let score=0,correct=0,answered=0,review='';questions.forEach((x,i)=>{let el=document.querySelector(`input[name=q${i}]:checked`),v=el?+el.value:-1;if(v>=0)answered++;if(v===x.a){score++;correct++}else if(v>=0)score-=.25;review+=`<div class="review"><b>प्रश्न ${i+1} — <span class="${v===x.a?'correct':'wrong'}">योग्य उत्तर: (${String.fromCharCode(65+x.a)}) ${x.opts
